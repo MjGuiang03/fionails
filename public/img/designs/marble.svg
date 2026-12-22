@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 195 850 420" role="img" aria-label="Illustration of five white nails with grey and gold marble veins"><defs>
+  <filter id="n-drop" x="-40%" y="-30%" width="180%" height="170%">
+    <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5a3b33" flood-opacity=".18"/>
+  </filter>
+  <filter id="n-lift" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#6b4136" flood-opacity=".35"/>
+  </filter>
+  <clipPath id="n-nail"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z"/></clipPath>
+  <linearGradient id="n-sheer" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7e1da"/><stop offset="1" stop-color="#efc6bb"/>
+  </linearGradient>
+  <radialGradient id="n-jellyGlow" cx=".45" cy=".42" r=".5">
+    <stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="n-petal" cx=".38" cy=".32" r=".75">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f7eef0"/><stop offset="1" stop-color="#e5d3d8"/>
+  </radialGradient>
+  <radialGradient id="n-gold" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e2b955"/><stop offset="1" stop-color="#9c7224"/>
+  </radialGradient>
+  <radialGradient id="n-pearl" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ece8"/><stop offset="1" stop-color="#cfc6c0"/>
+  </radialGradient><linearGradient id="n-marbleBase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#eeeeeb"/>
+      </linearGradient></defs>
+  <g transform="translate(205,540) rotate(-15) scale(1.12) translate(-45,-180)">
+    <g filter="url(#n-drop)"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="url(#n-marbleBase)"/></g>
+    <g clip-path="url(#n-nail)"><path d="M24.4,-5 Q18.3,12.9 39.2,30.8 Q44.3,46.8 49.0,62.8 Q50.8,76.1 35.9,89.5 Q27.5,106.1 36.3,122.8 Q34.5,147.2 16.4,171.5 Q15.2,191.0 7.7,210.6" fill="none" stroke="#c79d45" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round"/><path d="M62.6,-5 Q71.4,7.6 52.2,20.3 Q60.5,31.4 50.6,42.5 Q42.2,63.3 35.5,84.1 Q40.3,100.1 41.4,116.1 Q48.8,137.4 52.8,158.7 Q42.2,172.2 44.1,185.8 Q49.5,197.6 32.6,209.5" fill="none" stroke="#8f9299" stroke-opacity="0.3722612865897827" stroke-width="1.5" stroke-linecap="round"/><path d="M27.2,-5 Q37.5,8.2 20.2,21.5 Q21.4,37.8 -0.7,54.2 Q7.1,76.9 -4.9,99.5 Q-1.8,118.2 6.0,137.0 Q-2.0,149.2 21.0,161.4 Q16.4,174.8 18.9,188.2 Q33.5,200.6 2.3,213.1" fill="none" stroke="#8f9299" stroke-opacity="0.43632664006901906" stroke-width="2.9" stroke-linecap="round"/><path d="M61.0,-5 Q53.5,14.0 55.2,33.1 Q58.5,48.7 61.3,64.4 Q72.0,83.6 83.1,102.7 Q98.0,114.2 95.0,125.6 Q96.6,149.2 95.0,172.9 Q98.7,193.7 77.3,214.6" fill="none" stroke="#8f9299" stroke-opacity="0.34853590168524534" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M17,148 C13,104 21,60 38,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="128" r="3.2" fill="#fff" fill-opacity=".5"/></g>
+    <path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="none" stroke="#5a3b33" stroke-opacity=".1" stroke-width="1"/>
+    
+  </g>
+  <g transform="translate(330,488) rotate(-6) scale(1.28) translate(-45,-180)">
+    <g filter="url(#n-drop)"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="url(#n-marbleBase)"/></g>
+    <g clip-path="url(#n-nail)"><path d="M27.5,-5 Q13.6,15.2 49.7,35.5 Q40.9,59.2 27.9,83.0 Q23.8,102.0 39.3,121.1 Q50.8,140.3 31.7,159.5 Q32.2,184.7 17.9,209.9" fill="none" stroke="#c79d45" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round"/><path d="M67.4,-5 Q60.9,15.3 49.2,35.5 Q48.9,60.8 29.6,86.2 Q26.6,110.2 39.2,134.1 Q24.7,147.0 48.6,159.9 Q43.4,181.2 70.5,202.4" fill="none" stroke="#8f9299" stroke-opacity="0.33042605174006895" stroke-width="3.6" stroke-linecap="round"/><path d="M75.5,-5 Q65.6,16.3 76.0,37.6 Q80.8,61.4 95.0,85.2 Q94.7,105.6 74.8,126.0 Q88.0,137.9 67.8,149.7 Q61.8,167.4 89.9,185.0 Q100.5,205.3 95.0,225.6" fill="none" stroke="#8f9299" stroke-opacity="0.49060127458535135" stroke-width="2.7" stroke-linecap="round"/><path d="M15.4,-5 Q3.1,7.5 6.6,19.9 Q14.9,38.6 11.8,57.2 Q20.0,80.0 -5.0,102.8 Q5.8,114.3 15.6,125.8 Q12.5,141.1 15.4,156.4 Q24.6,180.9 22.5,205.3" fill="none" stroke="#8f9299" stroke-opacity="0.5085514612658881" stroke-width="3.1" stroke-linecap="round"/>
+  <path d="M17,148 C13,104 21,60 38,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="128" r="3.2" fill="#fff" fill-opacity=".5"/></g>
+    <path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="none" stroke="#5a3b33" stroke-opacity=".1" stroke-width="1"/>
+    
+  </g>
+  <g transform="translate(455,470) rotate(0) scale(1.34) translate(-45,-180)">
+    <g filter="url(#n-drop)"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="url(#n-marbleBase)"/></g>
+    <g clip-path="url(#n-nail)"><path d="M30.7,-5 Q38.9,17.6 14.2,40.1 Q21.5,56.7 6.9,73.2 Q-3.2,98.0 -3.3,122.7 Q-2.0,144.4 -5.0,166.1 Q-2.3,177.2 -5.0,188.4 Q3.2,209.0 -5.0,229.6" fill="none" stroke="#c79d45" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round"/><path d="M73.0,-5 Q63.4,18.0 90.1,41.0 Q75.8,62.9 95.0,84.7 Q104.3,104.7 82.9,124.8 Q97.7,136.2 74.8,147.6 Q60.3,161.3 67.3,174.9 Q58.0,188.9 76.8,202.9" fill="none" stroke="#8f9299" stroke-opacity="0.5041118962038309" stroke-width="2.9" stroke-linecap="round"/><path d="M56.4,-5 Q62.6,8.2 75.5,21.3 Q61.6,46.9 68.3,72.4 Q55.2,91.3 87.5,110.2 Q100.9,128.1 76.3,146.1 Q81.0,166.8 82.2,187.5 Q95.6,200.3 95.0,213.0" fill="none" stroke="#8f9299" stroke-opacity="0.5135039455420338" stroke-width="3.4" stroke-linecap="round"/><path d="M21.3,-5 Q23.0,13.1 0.6,31.3 Q-13.7,48.7 -2.5,66.2 Q-1.2,77.8 2.8,89.3 Q-12.0,107.6 10.9,125.8 Q21.1,150.2 12.4,174.6 Q4.8,195.1 16.2,215.5" fill="none" stroke="#8f9299" stroke-opacity="0.5127843623561785" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M17,148 C13,104 21,60 38,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="128" r="3.2" fill="#fff" fill-opacity=".5"/></g>
+    <path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="none" stroke="#5a3b33" stroke-opacity=".1" stroke-width="1"/>
+    
+  </g>
+  <g transform="translate(580,488) rotate(6) scale(1.28) translate(-45,-180)">
+    <g filter="url(#n-drop)"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="url(#n-marbleBase)"/></g>
+    <g clip-path="url(#n-nail)"><path d="M33.8,-5 Q34.2,19.9 24.8,44.8 Q18.0,69.1 31.8,93.5 Q45.8,108.9 46.0,124.4 Q37.3,148.5 68.5,172.7 Q73.5,184.8 67.0,196.8" fill="none" stroke="#c79d45" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round"/><path d="M62.4,-5 Q59.8,20.0 47.5,44.9 Q58.7,65.6 55.4,86.3 Q59.7,106.0 41.3,125.7 Q44.5,137.9 53.7,150.0 Q58.5,166.7 61.6,183.3 Q51.2,200.6 67.7,218.0" fill="none" stroke="#8f9299" stroke-opacity="0.5462482505757362" stroke-width="3.1" stroke-linecap="round"/><path d="M22.0,-5 Q25.8,12.8 21.1,30.5 Q33.6,51.4 33.3,72.4 Q22.3,96.6 26.0,120.8 Q35.8,140.9 42.3,161.1 Q28.6,176.7 50.6,192.2" fill="none" stroke="#8f9299" stroke-opacity="0.4632838918408379" stroke-width="3.1" stroke-linecap="round"/><path d="M19.5,-5 Q28.6,8.0 9.1,21.0 Q13.0,35.1 29.1,49.1 Q24.3,62.6 6.4,76.0 Q-3.0,99.5 25.5,122.9 Q31.1,145.7 36.4,168.5 Q27.5,180.5 45.5,192.5" fill="none" stroke="#8f9299" stroke-opacity="0.39776975916931406" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M17,148 C13,104 21,60 38,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="128" r="3.2" fill="#fff" fill-opacity=".5"/></g>
+    <path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="none" stroke="#5a3b33" stroke-opacity=".1" stroke-width="1"/>
+    
+  </g>
+  <g transform="translate(705,545) rotate(15) scale(1.08) translate(-45,-180)">
+    <g filter="url(#n-drop)"><path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="url(#n-marbleBase)"/></g>
+    <g clip-path="url(#n-nail)"><path d="M36.9,-5 Q29.5,7.2 35.3,19.5 Q44.6,36.6 56.8,53.7 Q64.8,74.8 49.4,96.0 Q60.6,107.7 63.9,119.3 Q71.2,132.3 68.6,145.3 Q56.2,166.9 54.1,188.6 Q53.9,206.7 76.1,224.8" fill="none" stroke="#c79d45" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round"/><path d="M50.5,-5 Q43.5,12.6 47.6,30.1 Q44.6,49.4 38.4,68.6 Q33.2,90.5 16.4,112.4 Q9.9,133.4 35.9,154.4 Q28.0,168.8 17.7,183.2 Q20.9,197.9 4.9,212.7" fill="none" stroke="#8f9299" stroke-opacity="0.47472040738677607" stroke-width="1.7" stroke-linecap="round"/><path d="M15.5,-5 Q7.3,17.8 8.0,40.7 Q10.7,62.1 21.4,83.6 Q10.5,96.8 3.3,109.9 Q9.5,132.7 4.1,155.4 Q8.9,168.7 15.9,182.0 Q2.7,201.2 -2.8,220.5" fill="none" stroke="#8f9299" stroke-opacity="0.5608516871510074" stroke-width="3.4" stroke-linecap="round"/><path d="M15.2,-5 Q10.6,9.4 10.5,23.7 Q20.5,42.8 26.9,61.9 Q24.0,82.7 37.1,103.5 Q46.6,118.1 18.2,132.8 Q18.2,147.3 10.6,161.8 Q6.9,184.2 20.4,206.5" fill="none" stroke="#8f9299" stroke-opacity="0.37353011895203964" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M17,148 C13,104 21,60 38,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="128" r="3.2" fill="#fff" fill-opacity=".5"/></g>
+    <path d="M0,150 C0,86 14,34 45,0 C76,34 90,86 90,150 C90,168 72,180 45,180 C18,180 0,168 0,150 Z" fill="none" stroke="#5a3b33" stroke-opacity=".1" stroke-width="1"/>
+    
+  </g></svg>

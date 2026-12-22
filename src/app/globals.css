@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-tile: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-rose: #a8445e;
+  --color-rose-dark: #8c3550;
+  --color-rose-soft: #f8ecef;
+  --color-ok: #2f7a4a;
+  --color-blush: #f8f0ec;
+
+  --font-sans: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.47;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 575;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* Admin panels: a hairline border and a soft shadow so each block stands off the grey page. */
+  .admin-card {
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid rgb(210 210 215 / 0.9);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  }
+  /* Native <dialog> used by components/ui/dialog.jsx */
+  .fi-dialog {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    max-width: 100%;
+    /* % of the viewport (the dialog is fixed). No dvh: some Chrome builds resolve it too small,
+       which squeezed the panel or hid it. */
+    max-height: 100%;
+    overflow: hidden;
+  }
+  /* The panel is a flex child, so it shrinks to the dialog's max-height and its body scrolls. */
+  .fi-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .fi-dialog-panel {
+    min-height: 0;
+    flex: 0 1 auto;
+  }
+  @media (min-width: 640px) {
+    .fi-dialog { border-radius: 28px; max-height: min(92%, 900px); }
+  }
+  .fi-dialog::backdrop {
+    background: rgb(29 29 31 / 0.38);
+    backdrop-filter: blur(6px);
+  }
+  /* Slide only, never fade from invisible: if a browser stalls the animation, the panel still shows. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fi-dialog[open] > .fi-dialog-panel { animation: fi-rise 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+  }
+  @keyframes fi-rise {
+    from { transform: translateY(16px); }
+    to { transform: none; }
+  }
+}

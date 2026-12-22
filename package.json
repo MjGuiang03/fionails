@@ -1,0 +1,29 @@
+{
+  "name": "fionails",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "art": "node scripts/make-nail-art.mjs",
+    "reset-password": "node --env-file-if-exists=.env.local scripts/reset-password.mjs",
+    "db:import": "node --env-file-if-exists=.env.local scripts/import-json.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
