@@ -56,6 +56,14 @@ export function BookingRow({ booking, busy, onFinish, onCancel, onUndo, onPaymen
         </a>
       ),
     },
+    booking.email && {
+      label: "Email",
+      value: (
+        <a href={`mailto:${booking.email}`} className="break-all text-rose hover:underline">
+          {booking.email}
+        </a>
+      ),
+    },
     booking.price != null && { label: "Price", value: formatPrice(booking.price) },
     booking.payment && {
       label: "Downpayment",

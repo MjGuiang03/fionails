@@ -31,7 +31,7 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  serverExternalPackages: ["mongodb"], // load the driver from node_modules on the server, never bundle it
+  serverExternalPackages: ["mongodb", "nodemailer"], // load the driver from node_modules on the server, never bundle it
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

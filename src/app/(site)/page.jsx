@@ -12,8 +12,10 @@ import { Faq } from "@/features/landing/components/faq";
 import { ClosingCta } from "@/features/landing/components/closing-cta";
 import { SiteFooter } from "@/features/landing/components/site-footer";
 
-// Read fresh data on every request, so admin changes show right away.
-export const dynamic = "force-dynamic";
+// Served as a cached page, so visitors get it instantly, without waiting for the server or database.
+// Admin changes to designs and settings refresh it at once (revalidatePath in their services);
+// the hourly refresh is only a safety net. Open times are always loaded live by the booking form.
+export const revalidate = 3600;
 
 export default async function LandingPage() {
   const [designs, settings] = await Promise.all([listDesigns(), getSettings()]);

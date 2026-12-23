@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { api } from "@/lib/api-client";
+import { newRequestId } from "@/lib/request-id";
 import { addDays, firstBookingDate, formatDate, formatTime, isPast, todayISO } from "@/lib/dates";
 import { BOOKING_WINDOW_DAYS, LOCATIONS, NAIL_TYPES } from "@/config/constants";
 import {
   ADDRESS_MAX,
+  EMAIL_MAX,
   NAME_MAX,
   cleanAddressInput,
   cleanNameInput,
@@ -35,6 +37,7 @@ const EMPTY = {
   time: "",
   name: "",
   phone: "",
+  email: "",
   paymentProof: "",
 };
 
@@ -44,6 +47,7 @@ export function BookingModal({ open, preset, designs, payment, onClose, onBooked
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef(null);
+  const requestIdRef = useRef(null); // id of the booking attempt whose answer has not come back yet
 
   const today = open ? todayISO() : "";
   const firstDay = open ? firstBookingDate() : ""; // no same-day bookings
@@ -109,11 +113,20 @@ export function BookingModal({ open, preset, designs, payment, onClose, onBooked
       return;
     }
     setSubmitting(true);
+    // The same id is sent again after a timeout or a lost answer, so the server never books twice.
+    requestIdRef.current ??= newRequestId();
     try {
-      const { booking } = await api("/api/bookings", { method: "POST", body: form });
+      const { booking } = await api("/api/bookings", {
+        method: "POST",
+        body: { ...form, requestId: requestIdRef.current },
+        timeoutMs: 60000, // the payment screenshot can take a while on a weak signal
+      });
+      requestIdRef.current = null;
       onBooked(booking);
-      setForm((prev) => ({ ...EMPTY, name: prev.name, phone: prev.phone }));
+      setForm((prev) => ({ ...EMPTY, name: prev.name, phone: prev.phone, email: prev.email }));
     } catch (err) {
+      // The server answered (status above 0), so this attempt is over: the next send is a new one.
+      if (err.status) requestIdRef.current = null;
       if (err.status === 409) {
         setErrors({ time: err.message });
         setForm((prev) => ({ ...prev, time: "" }));
@@ -235,6 +248,19 @@ export function BookingModal({ open, preset, designs, payment, onClose, onBooked
           error={errors.phone}
           autoComplete="tel"
         />
+        <Field
+          compact
+          label="Email (optional)"
+          hint="We send your booking details and link here."
+          type="email"
+          inputMode="email"
+          maxLength={EMAIL_MAX}
+          placeholder="name@gmail.com"
+          value={form.email}
+          onChange={(e) => set("email")(e.target.value.replace(/\s/g, ""))}
+          error={errors.email}
+          autoComplete="email"
+        />
 
         {needsDownpayment(payment) && (
           <DownpaymentStep
@@ -244,6 +270,12 @@ export function BookingModal({ open, preset, designs, payment, onClose, onBooked
             error={errors.paymentProof}
           />
         )}
+        <p className="text-[13px] leading-snug text-muted">
+          Your details are used only for this booking.{" "}
+          <a href="/privacy" target="_blank" rel="noopener" className="text-rose underline-offset-2 hover:underline">
+            Privacy notice
+          </a>
+        </p>
       </form>
     </Dialog>
   );

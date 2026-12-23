@@ -1,4 +1,5 @@
 // Site settings: time slots, social links and downpayment details. Server only.
+import { revalidatePath } from "next/cache";
 import { settingsRepo } from "@/lib/db";
 import { UPLOADS } from "@/lib/db/mongo";
 import { MAX_PRICE, SOCIAL_NETWORKS } from "@/config/constants";
@@ -56,5 +57,7 @@ export async function updateSettings(input) {
   }
 
   if (Object.keys(errors).length) throw badRequest("Please check the highlighted fields.", errors);
-  return settingsRepo.update(patch);
+  const settings = await settingsRepo.update(patch);
+  revalidatePath("/"); // the landing page shows the socials, times and downpayment details
+  return settings;
 }

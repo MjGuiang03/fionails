@@ -45,10 +45,21 @@ export async function getTakenTimes(from, days) {
   return taken;
 }
 
+// Same attempt sent again (the first answer never reached the phone): the same person, day and time.
+const sameAttempt = (earlier, data) =>
+  earlier && earlier.phone === data.phone && earlier.date === data.date && earlier.time === data.time;
+
+// Returns { booking, repeated }. repeated is true when this attempt was already saved by an earlier
+// send: the client gets that booking back instead of "already booked" or a second booking.
 export async function createBooking(input) {
   const { slots, payment } = await settingsRepo.get();
   const design = typeof input?.designId === "string" ? await designRepo.get(input.designId.trim()) : null;
   const { data, errors } = validateBookingInput(input, { slots, design, payment });
+
+  if (data.requestId) {
+    const earlier = await bookingRepo.getByRequestId(data.requestId);
+    if (sameAttempt(earlier, data)) return { booking: earlier, repeated: true };
+  }
 
   if (!errors.designId) {
     if (!design) errors.designId = "This design is no longer offered. Choose another.";
@@ -83,12 +94,13 @@ export async function createBooking(input) {
   if (Object.keys(errors).length) throw badRequest("Please check the highlighted fields.", errors);
 
   // Save the payment screenshot privately, then the booking. Remove the file again if the time was taken.
-  const { paymentProof, ...fields } = data;
+  const { paymentProof, requestId, ...fields } = data;
   const proofFile = paymentProof ? await saveDataUrlImage(paymentProof, PROOFS, "paymentProof") : null;
   const booking = {
     ...fields,
     status: BOOKING_STATUS.BOOKED,
     token: newToken(),
+    ...(requestId && { requestId }),
     payment: proofFile
       ? {
           amount: Number(payment.amount),
@@ -102,9 +114,12 @@ export async function createBooking(input) {
   const result = await bookingRepo.createIfFree(booking);
   if (!result.ok) {
     await removeFile(PROOFS, proofFile);
+    // Two sends of one attempt at the same instant: the slower one finds the faster one's booking.
+    const earlier = requestId ? await bookingRepo.getByRequestId(requestId) : null;
+    if (sameAttempt(earlier, data)) return { booking: earlier, repeated: true };
     throw conflict("Someone just booked that time. Please choose another.");
   }
-  return result.booking;
+  return { booking: result.booking, repeated: false };
 }
 
 export async function listBookingsForDay(date) {

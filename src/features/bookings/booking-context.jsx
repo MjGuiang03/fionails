@@ -1,10 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { BookingModal } from "./components/booking-modal";
 import { SuccessModal } from "./components/success-modal";
 import { firstAvailableColorId } from "@/features/designs/design-colors";
-import { FinishedNotice } from "@/features/feedback/components/finished-notice";
+import { BookingNotices } from "./components/booking-notices";
 import { rememberBooking } from "./my-bookings";
 
 const BookingContext = createContext(null);
@@ -24,6 +24,16 @@ export function BookingProvider({ designs, settings, children }) {
     setPreset(next);
     setBookingOpen(true);
   }, []);
+
+  // A link to /?book=1 (from the not-found page, or anywhere else) opens the Book form right away.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("book")) return;
+    params.delete("book");
+    const rest = params.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+    openBooking();
+  }, [openBooking]);
 
   const handleBooked = useCallback((booking) => {
     rememberBooking(booking.token); // lets this browser hear when the appointment is finished
@@ -49,7 +59,7 @@ export function BookingProvider({ designs, settings, children }) {
         onBooked={handleBooked}
       />
       <SuccessModal booking={confirmed} socials={settings.socials} onClose={() => setConfirmed(null)} />
-      <FinishedNotice socials={settings.socials} paused={bookingOpen || Boolean(confirmed)} />
+      <BookingNotices socials={settings.socials} paused={bookingOpen || Boolean(confirmed)} />
     </BookingContext.Provider>
   );
 }

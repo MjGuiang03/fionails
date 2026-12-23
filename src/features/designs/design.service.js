@@ -1,4 +1,5 @@
 // Design rules. Server only.
+import { revalidatePath } from "next/cache";
 import { designRepo } from "@/lib/db";
 import { UPLOADS } from "@/lib/db/mongo";
 import { badRequest, notFound } from "@/lib/http-error";
@@ -20,7 +21,9 @@ export const listDesigns = () => designRepo.list();
 export async function createDesign(input) {
   const { data, errors } = validateDesignInput(input);
   if (Object.keys(errors).length) throw badRequest("Please check the highlighted fields.", errors);
-  return designRepo.create({ ...data, image: await saveImage(data.image) });
+  const design = await designRepo.create({ ...data, image: await saveImage(data.image) });
+  revalidatePath("/"); // the landing page shows the designs
+  return design;
 }
 
 export async function updateDesign(id, input) {
@@ -28,10 +31,13 @@ export async function updateDesign(id, input) {
   const { data, errors } = validateDesignInput(input, { partial: true });
   if (Object.keys(errors).length) throw badRequest("Please check the highlighted fields.", errors);
   if (data.image) data.image = await saveImage(data.image);
-  return designRepo.update(id, data);
+  const design = await designRepo.update(id, data);
+  revalidatePath("/");
+  return design;
 }
 
 // Past bookings keep their own copy of the design name and image, so deleting is safe.
 export async function deleteDesign(id) {
   if (!(await designRepo.remove(id))) throw notFound("Design not found.");
+  revalidatePath("/");
 }

@@ -46,7 +46,14 @@ export async function closeDb() {
   cache.ready = null;
 }
 
+// Raise this when setUp changes (a new index, new first-run data), so existing databases run it again.
+const SCHEMA_VERSION = 3;
+
 async function setUp(db) {
+  // A new server copy (common on Vercel) checks one document instead of rebuilding indexes each time.
+  const meta = db.collection("meta");
+  if ((await meta.findOne({ _id: "schema" }))?.version === SCHEMA_VERSION) return;
+
   const bookings = db.collection("bookings");
   await Promise.all([
     // A time can hold one active booking. slotKey ("2026-12-23 14:00") is set only while a booking
@@ -55,11 +62,13 @@ async function setUp(db) {
     bookings.createIndex({ token: 1 }, { unique: true, partialFilterExpression: { token: { $exists: true } } }),
     bookings.createIndex({ date: 1, time: 1 }),
     bookings.createIndex({ phone: 1, status: 1, date: 1 }),
+    bookings.createIndex({ requestId: 1 }, { partialFilterExpression: { requestId: { $exists: true } } }),
     db.collection("designs").createIndex({ order: 1 }),
+    // Rate-limit counters delete themselves once their window has ended (MongoDB checks about once a minute).
+    db.collection("rate_limits").createIndex({ resetAt: 1 }, { expireAfterSeconds: 0 }),
   ]);
 
   // First run: default settings, login state and the starting designs.
-  const meta = db.collection("meta");
   const created = await meta.updateOne(
     { _id: "settings" },
     { $setOnInsert: { slots: [...DEFAULT_SLOTS], socials: { ...DEFAULT_SOCIALS }, payment: { ...DEFAULT_PAYMENT } } },
@@ -71,4 +80,5 @@ async function setUp(db) {
       .collection("designs")
       .insertMany(SEED_DESIGNS.map(({ id, ...design }, index) => ({ _id: id, ...design, available: true, order: index })));
   }
+  await meta.updateOne({ _id: "schema" }, { $set: { version: SCHEMA_VERSION } }, { upsert: true });
 }

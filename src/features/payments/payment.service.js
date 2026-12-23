@@ -35,12 +35,14 @@ export async function listPayments(status) {
   return { payments: rows, counts };
 }
 
+// Returns the updated booking and the status it had before, so callers can react to a real change.
 export async function setPaymentStatus(id, status) {
   if (!STATUSES.includes(status)) throw badRequest("status must be pending, verified or rejected.");
   const booking = await bookingRepo.get(id);
   if (!booking?.payment) throw notFound("Payment not found.");
   const reviewedAt = status === PAYMENT_STATUS.PENDING ? null : new Date().toISOString();
-  return bookingRepo.update(id, { payment: { ...booking.payment, status, reviewedAt } });
+  const updated = await bookingRepo.update(id, { payment: { ...booking.payment, status, reviewedAt } });
+  return { booking: updated, previousStatus: booking.payment.status };
 }
 
 export async function getPaymentProof(id) {

@@ -6,10 +6,10 @@ import { TAKEN_STATUSES } from "../../config/constants.js";
 
 const collection = async (name) => (await getDb()).collection(name);
 
-// { _id, ...rest } -> { id, ...rest }. slotKey is internal (see mongo.js) and never leaves this file.
+// { _id, ...rest } -> { id, ...rest }. slotKey (see mongo.js) and requestId are internal and never leave this file.
 const fromDoc = (doc) => {
   if (!doc) return null;
-  const { _id, slotKey, ...rest } = doc;
+  const { _id, slotKey, requestId, ...rest } = doc;
   return { id: _id, ...rest };
 };
 const fromMeta = (doc) => {
@@ -94,6 +94,11 @@ export const bookingRepo = {
   async getByToken(token) {
     if (typeof token !== "string") return null;
     return fromDoc(await (await collection("bookings")).findOne({ token }));
+  },
+  // The booking saved by an earlier send of the same attempt (see requestId in booking.validation.js).
+  async getByRequestId(requestId) {
+    if (typeof requestId !== "string" || !requestId) return null;
+    return fromDoc(await (await collection("bookings")).findOne({ requestId }));
   },
   async getByTokens(tokens) {
     const rows = await (await collection("bookings")).find({ token: { $in: tokens } }).toArray();
@@ -183,5 +188,40 @@ export const authRepo = {
       { returnDocument: "after" }
     );
     return doc.sessionVersion;
+  },
+};
+
+// Rate-limit counters, one document per limiter and client: { _id, count, resetAt }.
+// A TTL index on resetAt (see mongo.js) lets MongoDB delete old counters by itself.
+export const rateLimitRepo = {
+  // The live counter, or null when there is none or its window has ended.
+  async get(id) {
+    const doc = await (await collection("rate_limits")).findOne({ _id: id });
+    return doc && doc.resetAt > new Date() ? { count: doc.count, resetAt: doc.resetAt } : null;
+  },
+  // Adds one hit in a single atomic step, so hits at the same instant are all counted.
+  // An ended window starts again at 1.
+  async hit(id, windowMs) {
+    const rateLimits = await collection("rate_limits");
+    const now = new Date();
+    const ended = { $lte: [{ $ifNull: ["$resetAt", new Date(0)] }, now] };
+    const update = [
+      {
+        $set: {
+          count: { $cond: [ended, 1, { $add: ["$count", 1] }] },
+          resetAt: { $cond: [ended, new Date(now.getTime() + windowMs), "$resetAt"] },
+        },
+      },
+    ];
+    try {
+      await rateLimits.updateOne({ _id: id }, update, { upsert: true });
+    } catch (err) {
+      // Two first hits at the same instant can both try to insert: the loser updates instead.
+      if (err?.code !== 11000) throw err;
+      await rateLimits.updateOne({ _id: id }, update, { upsert: true });
+    }
+  },
+  async remove(id) {
+    await (await collection("rate_limits")).deleteOne({ _id: id });
   },
 };

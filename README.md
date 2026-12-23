@@ -44,6 +44,9 @@ The five starting designs have **placeholder prices** (₱450 to ₱650). Set th
 | `ADMIN_SECRET` | A long random string that signs the login cookie |
 | `MONGODB_URI` | MongoDB connection string. Local: `mongodb://127.0.0.1:27017`. Production: your MongoDB Atlas string |
 | `MONGODB_DB` | Optional. Database name. Default: `fionails` |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional. A Telegram message to the nail tech for every new booking |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | Optional. Emails to clients who give an email: their booking link when they book, and a "confirmed" email when you verify their downpayment (Gmail App password; up to about 500 a day) |
+| `SITE_URL` | Optional. Public address for links in messages. Found automatically on Vercel |
 | `TRUST_PROXY` | Set to `1` behind a proxy that sets `x-forwarded-for` (Render, Railway, Nginx, Cloudflare), so limits count each visitor apart. Leave it out when the app is reached directly |
 
 ## Hosting
@@ -56,12 +59,15 @@ Use MongoDB Atlas in production:
 4. Set `MONGODB_URI` on the host.
 
 Turn on Atlas backups. On the free tier, export now and then with `mongodump`.
-The in-memory login and booking limits assume one server process. If you run several, move them to a shared store such as Redis.
+`vercel.json` runs the server in Hong Kong (`hkg1`), next to the Atlas cluster (AWS Hong Kong, `ap-east-1`) and close to the Philippines. If the cluster moves, change `regions` to match it.
+The landing page is cached and refreshes as soon as designs or settings change in admin.
+Rate limits are counted in MongoDB (the `rate_limits` collection), so every server copy shares them. Old counters delete themselves.
 
 ## Security
 
 - **Admin login**: an HMAC-signed, httpOnly cookie that lasts 7 days. Changing `ADMIN_EMAIL` or `ADMIN_PASSWORD` ends every session. **Settings → Log out on all devices** does the same.
 - **Password**: change it in **Settings → Password** (at least 8 characters, with letters). It is stored as a scrypt hash in MongoDB and replaces `ADMIN_PASSWORD`. Forgot it? Run `npm run reset-password` on the server. Then `ADMIN_PASSWORD` from `.env.local` works again.
+- **Privacy**: `/privacy` explains what is collected and why, and how to have it deleted (Philippine Data Privacy Act). It is linked from the footer and the booking form. Review its wording before launch.
 - **Login limits**: 5 wrong tries per visitor and 20 from everyone together per 15 minutes. The shared limit also locks the nail tech out until it resets. Sessions that are already logged in keep working.
 - **Booking limits**: 4 bookings per visitor and 30 in total per hour, and at most 2 upcoming bookings per mobile number.
 - **Requests**: bodies over 6 MB are refused. Every input is checked on the server, and free text is cleaned by `src/lib/text.js`.
